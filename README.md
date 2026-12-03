@@ -20,15 +20,22 @@ Start the product catalog service and `bestbuy-service` (see their READMEs), the
 
 Run `npm run dev` to start the server with Node.js watch mode (Node.js 18.11 or later). It restarts when `server.js` changes. HTML, CSS, and browser JavaScript files are served from disk, so refresh the browser to see those changes. Stop any existing server on port 3000 before starting development mode.
 
+ mvn spring-boot:run
 
 ## commit all code
 
 cd /Users/bharani/Documents/code && \
-for repo in product-catalog-service product-catalog-bff product-catalog-web bestbuy-service; do
+for repo in product-catalog-service product-catalog-bff product-catalog-web bestbuy-service mac-tab-launcer; do
   git -C "$repo" add -A &&
   git -C "$repo" commit -m "Add chat and development setup" &&
   git -C "$repo" push -u origin "$(git -C "$repo" branch --show-current)"
 done
+
+cd ~/Documents/code/mac-tab-launcher
+git add .
+git commit -m "Update launcher appearance"
+git push origin main
+
 The home page loads Ontario plans by default. Select a province or territory to load its plans through the BFF. Province flag images are served by Wikimedia Commons and require an internet connection; the location names remain usable if images cannot load.
 
 Open http://localhost:3000/internet-buyflow to request plans using a prompt. Province product JSON is displayed as plan cards. Adding a plan calls the chat endpoint to create a sample cart response; it does not complete a purchase. Responses without a product list are displayed as messages.
